@@ -1,0 +1,59 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "signIn": {
+        "type": "web_login",
+        "title": "Sign in with CloudEdge",
+        "description": "Sign in to your CloudEdge/Meari account. Your password is used only to sign in and then forgotten — it is never saved on this hub.",
+        "buttonLabel": "Sign in with CloudEdge",
+        "doneLabel": "Signed in",
+        "action": "cloudedge.login",
+        "statusAction": "cloudedge.status",
+        "submitLabel": "Sign in",
+        "fields": [
+          { "name": "email", "label": "E-mail", "type": "text", "placeholder": "you@example.com", "autocomplete": "username" },
+          { "name": "password", "label": "Password", "type": "password", "autocomplete": "current-password" }
+        ]
+      },
+      "region": {
+        "title": "Region",
+        "type": "string",
+        "default": "eu",
+        "advanced": true,
+        "oneOf": [
+          { "title": "Europe (EU)", "enum": ["eu"] },
+          { "title": "United States (US)", "enum": ["us"] },
+          { "title": "China (CN)", "enum": ["cn"] },
+          { "title": "Other (OT)", "enum": ["ot"] }
+        ],
+        "description": "Your CloudEdge account's region — the one the app uses."
+      },
+      "pushSwitches": {
+        "title": "Push Notification Switches",
+        "type": "array",
+        "advanced": true,
+        "description": "Optional per-camera push-notification toggles; leave empty to add later.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "deviceId": {
+              "title": "Device ID",
+              "type": "string",
+              "description": "Device ID to control push notifications for."
+            }
+          }
+        }
+      },
+      "pollInterval": {
+        "title": "Poll Interval (seconds)",
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 300,
+        "default": 30,
+        "advanced": true,
+        "description": "How often the plugin refreshes camera status."
+      }
+    }
+  }
+}

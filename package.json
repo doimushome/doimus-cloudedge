@@ -1,0 +1,29 @@
+{
+  "name": "doimus-cloudedge",
+  "version": "0.1.0",
+  "description": "Doimus plugin for CloudEdge/Meari cameras — ieGeek, DEKCO, ZUMIMALL, ANRAN, Cooau, MUBVIEW, Arenti, and more",
+  "license": "MIT",
+  "author": "Matteo Crippa",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "test_action": "testConfig",
+    "permissions": [
+      "camera"
+    ],
+    "actions": [
+      {
+        "name": "cloudedge.login",
+        "label": "Sign in with CloudEdge",
+        "scope": "plugin"
+      }
+    ]
+  },
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-cloudedge.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-cloudedge/issues",
+  "homepage": "https://github.com/doimushome/doimus-cloudedge#readme"
+}
