@@ -14,30 +14,24 @@ function truncate(value, n) {
   return s.length > n ? `${s.slice(0, n)}...` : s;
 }
 
-const APP = "cloudedge";
-
 const REGIONS = {
   eu: {
     api: "https://openapi-euce.mearicloud.com",
-    app: APP,
     countryCode: "+41",
     timezone: "Europe/Zurich",
   },
   us: {
     api: "https://openapi-usce.mearicloud.com",
-    app: APP,
     countryCode: "+1",
     timezone: "America/New_York",
   },
   cn: {
     api: "https://openapi.mearicloud.com",
-    app: APP,
     countryCode: "+86",
     timezone: "Asia/Shanghai",
   },
   ot: {
     api: "https://openapi-asce.mearicloud.com",
-    app: APP,
     countryCode: "+65",
     timezone: "Asia/Singapore",
   },
@@ -85,8 +79,7 @@ class CloudEdgeClient {
   }
 
   _generateClientId() {
-    const hex = crypto.randomBytes(6).toString("hex").toUpperCase();
-    return "CET_" + hex.match(/../g).join(":");
+    return "CET_" + crypto.randomBytes(6).toString("hex").toUpperCase().match(/../g).join(":");
   }
 
   async _request(method, path, data = {}, useAuth = true) {
@@ -176,7 +169,7 @@ class CloudEdgeClient {
       email: this.email,
       password: this.password,
       client_id: this.clientId,
-      app: this.region.app,
+      app: "cloudedge",
       country_code: this.region.countryCode,
       timezone: this.region.timezone,
     };

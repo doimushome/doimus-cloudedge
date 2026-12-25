@@ -109,7 +109,6 @@ module.exports = {
           log("error", `Poll failed: ${e.message}`);
         }
         for (const [did, info] of devices) {
-          if (!info) continue;
           try {
             const snapshot = await client._request(
               "GET",
